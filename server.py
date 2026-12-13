@@ -462,8 +462,8 @@ def samsung_notes_recent(top: int = 10) -> str:
 @mcp.tool(annotations={"readOnlyHint": True})
 def samsung_notes_read_note(note_id: str) -> str:
     """Read a note: metadata plus all extractable text (typed text, text of
-    imported PDFs, text boxes). For handwritten content use
-    samsung_notes_get_thumbnail / samsung_notes_get_page_image.
+    imported PDFs, text boxes). For handwritten pages use
+    samsung_notes_list_pages / samsung_notes_get_page.
 
     Args:
         note_id: note UUID (from list/search tools) or a unique title substring
@@ -712,6 +712,8 @@ def samsung_notes_get_page(note_id: str, page: int = 0, max_width: int = 1024) -
                 count, svg = _sdocx_render(Path(r["FilePath"]), max(page, 0))
             except Exception:
                 count = None  # fall back to the app's render cache below
+            if count == 0:
+                raise ValueError(f"Note {r['Title']!r} has no non-blank pages.")
             if count is not None:
                 if svg is None or page < 0:
                     raise ValueError(f"page must be 0..{count - 1} (note has {count} non-blank pages).")

@@ -68,6 +68,11 @@ Ok "Python found: $python"
 Step "Installing required packages (mcp<2, pillow, av, pymupdf) into .venv"
 if (-not (Test-Path $venvPy)) { & $python -m venv $venv }
 & $venvPy -m pip install --quiet --upgrade "mcp[cli]<2" pillow av pymupdf
+if ($LASTEXITCODE -ne 0) {
+    Fail "Installing the Python packages failed (see the messages above)."
+    Write-Host "   Check your internet connection, then run install.bat again."
+    exit 1
+}
 Ok "Packages installed"
 
 # ── 3b. Handwriting renderer (optional, needs Node.js) ──────
@@ -79,8 +84,15 @@ $npm = Get-Command npm -ErrorAction SilentlyContinue
 if ($npm) {
     Push-Location (Join-Path $here "render")
     & $npm.Source install --silent --no-audit --no-fund
+    $npmExit = $LASTEXITCODE
     Pop-Location
-    Ok "Renderer installed"
+    if ($npmExit -eq 0) {
+        Ok "Renderer installed"
+    } else {
+        # Optional part: keep going, the server still works without it.
+        Write-Host "  Renderer install failed (npm exit code $npmExit) — handwriting pages will be limited." -ForegroundColor Yellow
+        Write-Host "  Run install.bat again later to retry." -ForegroundColor Yellow
+    }
 } else {
     Write-Host "  Node.js not found — skipping. Install it (winget install OpenJS.NodeJS.LTS)" -ForegroundColor Yellow
     Write-Host "  and run install.bat again to read every handwritten page." -ForegroundColor Yellow

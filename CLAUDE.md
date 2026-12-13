@@ -63,7 +63,12 @@ Stop-ScheduledTask -TaskName SamsungNotesMCP; Start-ScheduledTask -TaskName Sams
   temp copy and runs `render/render.mjs` (node + `@twango/sdocx` WASM, GPL-3.0,
   separate process) → SVG → `pymupdf` raster. sdocx clips to the note's page size
   (often 1080 px) but tablet strokes can use a 1600 px canvas — render.mjs grows the
-  SVG viewport to the stroke bboxes; don't remove that. sdocx skips trailing blank pages.
+  SVG viewport to the page's `content_bbox` (sdocx ≥1.2; the old per-object
+  `Object.values(o.content)[0].bbox` loop misses nested bboxes and can clip or over-grow);
+  don't remove that. Look pages up via `inspection().layout.pages[i].page` — same
+  visible-page index as `render_svg`/`page_count` (sdocx skips trailing blank pages;
+  `document.pages` counts them). sdocx is pinned `~1.2.0` because its inspection()
+  shape changes between minors — re-test render.mjs before bumping.
   Page order: `PageDB` by `_id`, else UUIDs parsed from `pageIdInfo.dat` ('$' +
   UTF-16LE). Fallback without node: app cache `Thumbnail\<note-uuid>\<n>\<page-uuid>.jpeg`
   (~286 px; recent app versions may never write it — verified empty on one PC even

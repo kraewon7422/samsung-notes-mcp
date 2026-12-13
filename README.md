@@ -133,7 +133,7 @@ You never call tools by name — just talk to Claude.
 | `samsung_notes_read_note` | Metadata, typed text, text boxes, embedded PDF text, recording count |
 | `samsung_notes_list_pages` | The note's non-blank pages, in order |
 | `samsung_notes_get_page` | One page as an image **with your handwriting**, up to 2048 px wide |
-| `samsung_notes_get_thumbnail` | The app's own first-page preview (fast, low-res) |
+| `samsung_notes_get_thumbnail` | The app's own first-page preview (fast, no rendering needed) |
 | `samsung_notes_list_note_images` | Imported PDF / photo page backgrounds |
 | `samsung_notes_get_page_image` | One of those backgrounds (no pen strokes) |
 | `samsung_notes_list_recordings` | Attached voice recordings: path, size, duration |
@@ -204,7 +204,7 @@ Tailscale starts slowly at boot, add your host to the `allowed` list in `server.
 | Claude doesn't see the tools | Restart Claude Desktop / start a new Claude Code session. Check `claude mcp list`. |
 | "Samsung Notes is not installed" | Install it from the Microsoft Store and sign in. |
 | New notes are missing | Open Samsung Notes on the PC once so it syncs. |
-| "That page isn't ready yet" | The renderer isn't set up — install Node.js, then re-run `install.bat`. |
+| "Page N … has not been rendered yet" | The renderer isn't set up — install Node.js, then re-run `install.bat`. |
 | A page takes a while | Large notes can take 10–20 s to render the first time; that's the WASM renderer working. |
 | Setup stops right after installing Python | Run `install.bat` again (the new Python isn't on `PATH` until a fresh shell). |
 | `ImportError: cannot import name 'FastMCP'` | You have mcp 2.x — reinstall with `pip install "mcp[cli]<2"`. |
@@ -236,6 +236,9 @@ Issues and pull requests are welcome! Useful things to know:
 
 - Full-page handwriting rendering, phone/tablet page ordering, voice-recording support and the
   English translation were contributed by **[@SurajBhari](https://github.com/SurajBhari)** — thank you! 🙏
+- **[@SimoneFaricelli](https://github.com/SimoneFaricelli)** pointed out the sdocx 1.2 page-geometry API
+  (`layout.pages`, `content_bbox`) that the renderer now uses, and maintains a
+  [Node.js-only port](https://github.com/SimoneFaricelli/samsung-notes-mcp) (GPL-3.0) if you'd rather not install Python.
 - Handwriting is drawn by **[sdocx](https://github.com/twangodev/sdocx)** by
   [@twangodev](https://github.com/twangodev), a reverse-engineered Samsung Notes renderer.
 - Built on the [Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk).

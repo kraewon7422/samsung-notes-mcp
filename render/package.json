@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@twango/sdocx": "^1.0.0"
+    "@twango/sdocx": "~1.2.0"
   }
 }
