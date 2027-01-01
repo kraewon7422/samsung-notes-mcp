@@ -78,7 +78,9 @@ folders) and tell the server where it is, with `--notes-folder /path/to/notes` a
 above, or with the environment variable `SAMSUNG_NOTES_FOLDER`. On Windows the same option adds a folder next to the
 app's own notes. On Linux, install `fonts-noto-cjk` for typed Korean, Chinese and Japanese text.
 
-To see whether everything works, run `samsung-notes-mcp check`.
+To see whether everything works, run `samsung-notes-mcp check` (after `uvx --from git+…` if you use uvx). If you used
+`install.bat`, open a terminal in that folder and run `.venv\Scripts\python.exe server.py check`. The other commands on this
+page work the same way.
 
 ## What you can ask
 
@@ -100,8 +102,8 @@ To see whether everything works, run `samsung-notes-mcp check`.
 | `samsung_notes_read_note`, `_read_pages` | All known text of a note or page range, and which handwriting is still unread |
 | `samsung_notes_get_page` | A page as an image, whole or zoomed into a region |
 | `samsung_notes_save_page_text` | Stores what was read on a handwritten page |
-| `samsung_notes_list_pages`, `_get_thumbnail` | Page list; Samsung's own small preview |
-| `samsung_notes_list_note_images`, `_get_page_image` | Photos and PDF pages inside a note, without the ink |
+| `samsung_notes_list_pages`, `_get_thumbnail` | Page list; small preview of the first page |
+| `samsung_notes_list_note_images`, `_get_page_image` | Photos and pictures inside a note, without the ink |
 | `samsung_notes_list_recordings` | Voice recordings with their length (not transcribed) |
 | `samsung_notes_export`, `_verify_export` | Copies on disk, and the check that they are intact |
 
@@ -199,7 +201,7 @@ If requests are refused with status 421, add your host name to `config.json`: `{
 |---|---|
 | Claude doesn't see the tools | Restart Claude Desktop or start a new Claude Code session; check `claude mcp list` |
 | New notes are missing | Open Samsung Notes once so that it syncs |
-| The first page doesn't appear | Run `samsung-notes-mcp check`. The renderer needs internet access once |
+| The first page doesn't appear | Run the `check` command (see [Install](#install)). The renderer needs internet access once |
 | The installer stops after installing Python | Run `install.bat` again |
 
 Found a note that is drawn wrong? Please [open an issue](https://github.com/kraewon7422/samsung-notes-mcp/issues) with a

@@ -37,7 +37,7 @@
   "tools": [
     {
       "name": "samsung_notes_overview",
-      "description": "What is available: number of notes, folders, pages still to be read, and setup problems"
+      "description": "What is available: number of notes, folders, saved handwriting, and setup problems"
     },
     {
       "name": "samsung_notes_list_folders",
@@ -77,15 +77,15 @@
     },
     {
       "name": "samsung_notes_get_thumbnail",
-      "description": "Samsung's own preview of the first page"
+      "description": "Small preview of the first page"
     },
     {
       "name": "samsung_notes_list_note_images",
-      "description": "Pictures and PDFs inside a note"
+      "description": "Photos and pictures inside a note"
     },
     {
       "name": "samsung_notes_get_page_image",
-      "description": "One picture or PDF page from a note, without handwriting"
+      "description": "One photo or picture from a note, without handwriting"
     },
     {
       "name": "samsung_notes_list_recordings",

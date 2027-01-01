@@ -7,6 +7,18 @@ install.bat
 CLAUDE.md
 server.json
 uv.lock
+# never in a bundle made from a working folder
+http_secret.txt
+*.bak*
+*.lnk
+*.bat
+CONTINUE.md
+MANUAL.md
+render/
+.pytest_cache/
+*.egg-info/
+# mcpb leaves lock files out by default, but the renderer's checksum is read from this one
+!samsung_notes_mcp/renderer/package-lock.json
 dist/
 build/
 .venv/

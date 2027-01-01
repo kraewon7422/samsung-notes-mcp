@@ -245,10 +245,14 @@ def _draw(note: Note, note_dir: Path, cache: Path, pages: list[int], mode: str, 
         jobs.write_text(json.dumps([job]), encoding="utf-8")
         args = [_node(), "--max-old-space-size=4096", str(_renderer_source() / "render.mjs"),
                 str(library), str(jobs)]
+        # Trouble with a page drawn ahead must not spoil the page that was asked for.
+        wanted = cache / f"{pages[0]}.{mode}.svg.gz" if pages else None
         try:
             done = _run(args, timeout=RENDER_TIMEOUT)
             out, err = done.stdout, done.stderr
         except subprocess.TimeoutExpired:
+            if wanted and wanted.exists():
+                return
             raise NotesError(f"Drawing {note.title!r} took longer than {RENDER_TIMEOUT} s and was stopped.") from None
         error = ""
         for line in out.splitlines():
@@ -261,7 +265,7 @@ def _draw(note: Note, note_dir: Path, cache: Path, pages: list[int], mode: str, 
             error = step.get("error", error)
         if dropped:
             _write(cache / "dropped.txt", "\n".join(dropped))
-        if error or done.returncode:
+        if (error or done.returncode) and not (wanted and wanted.exists()):
             raise NotesError(f"{note.title!r} can't be drawn: {error or err.strip()[-300:]}. Still available "
                              "for this note: samsung_notes_get_thumbnail (first page), samsung_notes_list_note_images "
                              "(pictures in it) and samsung_notes_read_note (typed and PDF text).")

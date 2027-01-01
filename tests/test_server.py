@@ -205,6 +205,24 @@ def test_extra_fonts_only_when_needed(server):
     assert len(faces("Worksheet")) <= 1
 
 
+def test_trouble_with_a_page_drawn_ahead(server, monkeypatch, tmp_path):
+    from samsung_notes_mcp import render
+
+    note, run = server.library.find("Worksheet"), render._run
+    (tmp_path / "ahead").mkdir()
+    (tmp_path / "none").mkdir()
+
+    def crash(args, **kw):
+        done = run(args, **kw)
+        done.returncode = 134
+        return done
+
+    monkeypatch.setattr(render, "_run", crash)
+    render._draw(note, note.folder_on_disk(), tmp_path / "ahead", [0, 1], "light", 0)
+    with pytest.raises(render.NotesError, match="can't be drawn"):
+        render._draw(note, note.folder_on_disk(), tmp_path / "none", [], "light", 0)
+
+
 # ── Saved handwriting text ──────────────────────────────────────
 
 def test_saved_text_is_searchable_and_notices_changes(server, home):
