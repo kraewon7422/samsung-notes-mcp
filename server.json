@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kraewon7422/samsung-notes-mcp",
+  "title": "Samsung Notes",
+  "description": "Read, search and export Samsung Notes, handwriting included. Local and read-only.",
+  "version": "2.0.0",
+  "repository": {
+    "url": "https://github.com/kraewon7422/samsung-notes-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/kraewon7422/samsung-notes-mcp/releases/download/v2.0.0/samsung-notes-mcp.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "samsung-notes-mcp"
+version = "2.0.0"
+description = "MCP server that lets Claude and other AI apps read, search and export Samsung Notes, handwriting included"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "kraewon7422" }]
+keywords = ["mcp", "samsung-notes", "handwriting", "sdocx", "claude"]
+dependencies = [
+  "mcp[cli]>=1.21.2,<2",
+  "pillow>=10.1",
+  "pillow-heif>=0.18",
+  "pymupdf>=1.25",
+  "resvg-py>=0.6",
+  "av>=12",
+  "nodejs-wheel-binaries>=22",
+]
+
+[project.urls]
+Repository = "https://github.com/kraewon7422/samsung-notes-mcp"
+
+[project.scripts]
+samsung-notes-mcp = "samsung_notes_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["samsung_notes_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["samsung_notes_mcp", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

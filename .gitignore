@@ -1,6 +1,12 @@
 http_secret.txt
+*.log
 __pycache__/
-server.log
+.pytest_cache/
 .venv/
+dist/
+build/
+*.egg-info/
+*.mcpb
+*.bak*
 render/node_modules/
 render/package-lock.json

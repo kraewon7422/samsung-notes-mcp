@@ -1,0 +1,138 @@
+{
+  "manifest_version": "0.4",
+  "name": "samsung-notes-mcp",
+  "display_name": "Samsung Notes",
+  "version": "2.0.0",
+  "description": "Read, search and export your Samsung Notes, handwriting included. Everything stays on your computer.",
+  "long_description": "Shows Claude every page of your Samsung Notes the way the app shows it: handwriting, highlighter, typed text and imported PDFs together, with sharp zoom. Claude can save what it reads on handwritten pages, so that search finds handwriting too. Notes can be exported as PDF, Markdown or .sdocx with checksums.\n\nOn Windows it reads the notes of the Samsung Notes app (strictly read-only). On macOS and Linux, choose a folder with exported .sdocx files. The handwriting renderer (about 2 MB) is downloaded once.",
+  "author": {
+    "name": "kraewon7422",
+    "url": "https://github.com/kraewon7422"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kraewon7422/samsung-notes-mcp.git"
+  },
+  "homepage": "https://github.com/kraewon7422/samsung-notes-mcp",
+  "documentation": "https://github.com/kraewon7422/samsung-notes-mcp#readme",
+  "support": "https://github.com/kraewon7422/samsung-notes-mcp/issues",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-dev",
+        "server.py"
+      ],
+      "env": {
+        "SAMSUNG_NOTES_FOLDER": "${user_config.notes_folder}",
+        "SAMSUNG_NOTES_EXPORT_DIR": "${user_config.export_folder}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "samsung_notes_overview",
+      "description": "What is available: number of notes, folders, pages still to be read, and setup problems"
+    },
+    {
+      "name": "samsung_notes_list_folders",
+      "description": "Folders with the number of notes in each"
+    },
+    {
+      "name": "samsung_notes_list_notes",
+      "description": "Notes, optionally of one folder"
+    },
+    {
+      "name": "samsung_notes_recent",
+      "description": "Notes changed most recently"
+    },
+    {
+      "name": "samsung_notes_search",
+      "description": "Search titles, typed text, PDF text and saved handwriting text, with page numbers"
+    },
+    {
+      "name": "samsung_notes_read_note",
+      "description": "Text and details of a note"
+    },
+    {
+      "name": "samsung_notes_read_pages",
+      "description": "Everything known about a range of pages: typed, PDF and handwriting text"
+    },
+    {
+      "name": "samsung_notes_get_page",
+      "description": "A page as an image, handwriting included, with zoom"
+    },
+    {
+      "name": "samsung_notes_save_page_text",
+      "description": "Store what was read on a handwritten page so that search finds it"
+    },
+    {
+      "name": "samsung_notes_list_pages",
+      "description": "Pages of a note with their contents"
+    },
+    {
+      "name": "samsung_notes_get_thumbnail",
+      "description": "Samsung's own preview of the first page"
+    },
+    {
+      "name": "samsung_notes_list_note_images",
+      "description": "Pictures and PDFs inside a note"
+    },
+    {
+      "name": "samsung_notes_get_page_image",
+      "description": "One picture or PDF page from a note, without handwriting"
+    },
+    {
+      "name": "samsung_notes_list_recordings",
+      "description": "Voice recordings of a note"
+    },
+    {
+      "name": "samsung_notes_export",
+      "description": "Export notes as PDF, Markdown, .sdocx or attachments"
+    },
+    {
+      "name": "samsung_notes_verify_export",
+      "description": "Check exported files against their checksums"
+    }
+  ],
+  "keywords": [
+    "samsung-notes",
+    "handwriting",
+    "notes",
+    "sdocx",
+    "s-pen",
+    "pdf",
+    "export"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "user_config": {
+    "notes_folder": {
+      "type": "directory",
+      "title": "Folder with exported notes",
+      "description": "Folder of .sdocx files exported from Samsung Notes. Needed on macOS and Linux; optional on Windows, where the app's own notes are read.",
+      "required": false
+    },
+    "export_folder": {
+      "type": "directory",
+      "title": "Export folder",
+      "description": "Where exported notes are saved.",
+      "required": false,
+      "default": "${DOCUMENTS}/Samsung Notes Export"
+    }
+  }
+}

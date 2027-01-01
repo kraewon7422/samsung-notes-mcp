@@ -62,12 +62,11 @@ Ok "Python found: $python"
 
 # ── 3. Private environment + packages ────────────────────────
 # A project-local venv keeps this server's packages separate from your
-# global Python. mcp is pinned below 2.0: server.py uses the v1 FastMCP API,
-# which mcp 2.x renamed. av reads voice-recording durations; pymupdf turns
-# rendered pages into images.
-Step "Installing required packages (mcp<2, pillow, av, pymupdf) into .venv"
+# global Python. The list of packages is in pyproject.toml; it includes a
+# private copy of Node.js for drawing handwriting, so nothing else is needed.
+Step "Installing required packages into .venv (1-2 minutes)"
 if (-not (Test-Path $venvPy)) { & $python -m venv $venv }
-& $venvPy -m pip install --quiet --upgrade "mcp[cli]<2" pillow av pymupdf
+& $venvPy -m pip install --quiet --disable-pip-version-check --upgrade $here
 if ($LASTEXITCODE -ne 0) {
     Fail "Installing the Python packages failed (see the messages above)."
     Write-Host "   Check your internet connection, then run install.bat again."
@@ -75,39 +74,16 @@ if ($LASTEXITCODE -ne 0) {
 }
 Ok "Packages installed"
 
-# ── 3b. Handwriting renderer (optional, needs Node.js) ──────
-# Draws every page's pen strokes from the note files (sdocx, GPL-3.0, run as
-# a separate program). Without it only pages the Samsung Notes app has
-# cached can be viewed.
-Step "Installing the handwriting page renderer (Node.js)"
-$npm = Get-Command npm -ErrorAction SilentlyContinue
-if ($npm) {
-    Push-Location (Join-Path $here "render")
-    & $npm.Source install --silent --no-audit --no-fund
-    $npmExit = $LASTEXITCODE
-    Pop-Location
-    if ($npmExit -eq 0) {
-        Ok "Renderer installed"
-    } else {
-        # Optional part: keep going, the server still works without it.
-        Write-Host "  Renderer install failed (npm exit code $npmExit) — handwriting pages will be limited." -ForegroundColor Yellow
-        Write-Host "  Run install.bat again later to retry." -ForegroundColor Yellow
-    }
-} else {
-    Write-Host "  Node.js not found — skipping. Install it (winget install OpenJS.NodeJS.LTS)" -ForegroundColor Yellow
-    Write-Host "  and run install.bat again to read every handwritten page." -ForegroundColor Yellow
-}
-
-# ── 4. Self-test ─────────────────────────────────────────────
+# ── 4. Self-test (also downloads the handwriting renderer) ───
 Step "Test: reading your notes"
-$env:PYTHONIOENCODING = "utf-8"
-$env:SN_HERE = $here
-$test = & $venvPy -c "import sys, os, json; sys.path.insert(0, os.environ['SN_HERE']); import server; d = json.loads(server.samsung_notes_list_folders()); print(d['folder_count'])"
+$test = & $venvPy $serverPy check
 if ($LASTEXITCODE -ne 0) {
-    Fail "Reading notes failed. Make sure Samsung Notes has finished syncing."
+    Fail "Reading notes failed. Make sure Samsung Notes has finished syncing and you are online."
     exit 1
 }
-Ok "Found $test note folders — working!"
+# Not ConvertFrom-Json: Windows PowerShell garbles folder names that are not in English
+$count = if (($test | Out-String) -match '"notes": (\d+)') { $Matches[1] } else { 0 }
+Ok "Found $count notes — working!"
 
 # ── 5. Register with Claude Desktop ──────────────────────────
 Step "Registering with Claude Desktop"

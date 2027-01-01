@@ -1,0 +1,13 @@
+tests/
+skills/
+.github/
+.claude-plugin/
+setup.ps1
+install.bat
+CLAUDE.md
+server.json
+uv.lock
+dist/
+build/
+.venv/
+**/__pycache__/

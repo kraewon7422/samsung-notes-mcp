@@ -1,0 +1,20 @@
+{
+  "name": "samsung-notes",
+  "version": "2.0.0",
+  "description": "Read, search and export Samsung Notes, handwriting included",
+  "author": {
+    "name": "kraewon7422"
+  },
+  "repository": "https://github.com/kraewon7422/samsung-notes-mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "samsung-notes": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/kraewon7422/samsung-notes-mcp",
+        "samsung-notes-mcp"
+      ]
+    }
+  }
+}

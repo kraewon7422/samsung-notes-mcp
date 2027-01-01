@@ -1,0 +1,14 @@
+{
+  "name": "samsung-notes-mcp",
+  "description": "Samsung Notes for Claude: read, search and export, handwriting included",
+  "owner": {
+    "name": "kraewon7422"
+  },
+  "plugins": [
+    {
+      "name": "samsung-notes",
+      "source": "./",
+      "description": "Read, search and export Samsung Notes, handwriting included"
+    }
+  ]
+}
